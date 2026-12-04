@@ -1,6 +1,7 @@
 # Criando cluster com kubeadm
-
+```bash
 sudo kubeadm init --control-plane-endpoint cluster-endpoint
+```
 
 ## Instalando add-on Pod Network
 Para que os pods possam se comunicar entre si, é necessário instalar um add-on de rede. Existem várias opções disponíveis, como Calico, Flannel, Weave Net, entre outros. Neste guia, vamos usar o Cilium como exemplo.
