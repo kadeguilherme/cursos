@@ -7,7 +7,6 @@ No decorrer da doc vai ser apresentado conceitos sobre ferramentas de instalacao
 
 ## Ferramentas para criar um cluster Kubernetes
 ### Ferramentas para ambiente locais
-- k3s: A CNCF e responsavel dele, empacotada em um único binário e com baixo consumo de recursos. Usada em produção, principalmente em edge, IoT e ambientes com pouco hardware.
 - minikube: Cria um cluster local na sua máquina, com os nodes rodando em containers ou VMs, dependendo do driver (Docker, KVM, VirtualBox etc.).
 
 ### Ferramentas para ambiente de producao
@@ -15,6 +14,7 @@ No decorrer da doc vai ser apresentado conceitos sobre ferramentas de instalacao
 - Cluster API: Uma ferramenta que permite criar clusters Kubernetes em diferentes provedores de nuvem e ambientes on-premises.
 - kops: Uma ferramenta que permite criar clusters Kubernetes em diferentes provedores de nuvem e ambientes on-premises.
 - kubespray: Uma ferramenta que permite criar clusters Kubernetes em diferentes provedores de nuvem e ambientes on-premises.
+- k3s: A CNCF e responsavel, empacotada em um único binário e com baixo consumo de recursos. Usada em produção, principalmente em edge, IoT e ambientes com pouco hardware.
 
 Fonte: [Doc oficial](https://kubernetes.io/docs/setup/production-environment/tools/)
 
@@ -59,10 +59,10 @@ ifconfig -a
 cat /sys/class/dmi/id/product_uuid
 ```
 
-Se voce estiver usando VMs, verifique se o product_uuid e unico para cada node.
+Se voce estiver usando VMs copiadas, verifique se o product_uuid e unico para cada VM.
 
 #### Verificando network adapters
-Se ter mais que 1 network adapter, o kubeadm pode escolher o errado. Para evitar isso, voce pode add IP route para o node, ou desativar o network adapter que nao sera usado.
+Se tem mais que 1 network adapter, o kubeadm pode escolher o errado. Para evitar isso, voce pode add IP route para o node, ou desativar o network adapter que não sera usado.
 
 ```bash
 # Se nao tiver gateway, voce pode add IP route para o node.
@@ -103,17 +103,15 @@ Essas portas devem estar abertas para que o cluster Kubernetes funcione corretam
 > o plugin pod netorking (CNI) que voce escolher, pode ter portas adicionais que precisam ser abertas.
 
 #### Swap
-Por padrao, o Kubelet falha ao iniciar, se tiver swap no node e preciso desativar o swap. Para desativar o swap, voce pode usar o comando abaixo:
+Por padrao, o Kubelet falha ao iniciar, se tiver swap no node é preciso desativar o swap. Para desativar o swap, voce pode usar o comando abaixo:
 
 ```bash
-sudo vim /etc/fstab
-# verificar: a linha Swap deve mostrar 0
+sudo sed -i '/swap/s/^/#/' /etc/fstab
 # reboot
 sudo reboot
 # Apos reiniciar, verifique se o swap esta desativado
 free -h
 ```
-Comente a linha que contem swap, ou remova a linha salve e saia do editor
 
 ### Container Runtime
 Para rodar pods no Kubernetes, voce precisa de um container runtime.
