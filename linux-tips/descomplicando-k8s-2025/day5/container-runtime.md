@@ -33,25 +33,6 @@ Há dois tipos de cgroup drivers:
 
 #### systemd como cgroup driver
 Use o `systemd` quando o init do sistema for o systemd ou quando o node usa o cgroup v2. Misturar os dois drivers cria dois gerenciadores de cgroup no mesmo node e causa instabilidade.
-Para usar o `systemd` como cgroup driver, você precisa editar o `KubeletConfiguration`, opção `cgroupDriver`, para `systemd`.
-
-```bash
-apiVersion: kubelet.config.k8s.io/v1beta1
-kind: KubeletConfiguration
-...
-cgroupDriver: systemd
-```
-
-### Verificando a configuração do kubelet
-
-- iniciar proxy server usando:
-```bash
-kubectl proxy
-```
-- verificar a configuração do kubelet usando:
-```bash
-curl -X GET http://127.0.0.1:8001/api/v1/nodes/<node-name>/proxy/configz | jq .
-```
 
 ## Containerd
 Para instalar o [containerd](https://github.com/containerd/containerd/blob/main/docs/getting-started.md).
