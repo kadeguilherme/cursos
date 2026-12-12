@@ -22,7 +22,7 @@ Fonte: [Doc oficial](https://kubernetes.io/docs/setup/production-environment/too
 ## Sumário da doc
 1. [Pré-requisitos e instalação do kubeadm, kubelet e kubectl](#pré-requisitos)
 2. [Container runtime](container-runtime.md)
-3. Instalando kubeadm, kubelet e kubectl
+3. [Instalando kubeadm, kubelet e kubectl](#instalando-kubeadm-kubelet-e-kubectl)
 4. [Criando o cluster com kubeadm](criando-cluster.md)
 
 ---
