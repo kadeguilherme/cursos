@@ -6,9 +6,10 @@
 > Como estou usando VMs e temos duas placas de rede: a NAT do VirtualBox (o mesmo IP para todas as VMs) e a placa de rede interna (rede privada), o kubeadm vai escolher a placa de rede errada. Para evitar isso, vamos adicionar uma rota IP para o node, usando a placa de rede interna.
 
 ```bash
-sudo kubeadm init --apiserver-advertise-address=<IP_ADDRESS>
 # para descobrir o IP_ADDRESS rode o comando abaixo:
 ip route
+
+sudo kubeadm init --apiserver-advertise-address=<IP_ADDRESS>
 ```
 
 Output:
