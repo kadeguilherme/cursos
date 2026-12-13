@@ -145,5 +145,6 @@ sudo apt-get install -y kubelet kubeadm kubectl
 sudo apt-mark hold kubelet kubeadm kubectl
 # Enable and start the kubelet service
 sudo systemctl enable --now kubelet
-
 ```
+> [!WARNING]
+> O kubelet vai iniciar automaticamente após a instalação, mas ele vai falhar, pois o kubeadm ainda não foi inicializado. Isso é normal e esperado.
